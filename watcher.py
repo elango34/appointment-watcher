@@ -16,9 +16,7 @@ import requests
 
 BOT_TOKEN = os.environ["TELEGRAM_BOT_TOKEN"]
 CHAT_ID = os.environ["TELEGRAM_CHAT_ID"]
-TARGET_URL = os.environ.get(
-    "TARGET_URL", "https://skinandhaircarecentre.com/appointment"
-)
+TARGET_URL = os.environ["TARGET_URL"]
 TARGET_DATES = [d.strip() for d in os.environ["TARGET_DATES"].split(",") if d.strip()]
 
 BASE = TARGET_URL.rsplit("/", 1)[0]

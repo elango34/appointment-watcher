@@ -1,4 +1,4 @@
-name: Appointment Watcher
+name: Watcher
 
 on:
   schedule:
@@ -19,7 +19,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-          cache: 'pip'
 
       - name: Install deps
         run: pip install requests
@@ -36,6 +35,6 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          TARGET_URL: https://skinandhaircarecentre.com/appointment
-          TARGET_DATES: "2026-04-22,2026-04-23"
+          TARGET_URL: ${{ secrets.TARGET_URL }}
+          TARGET_DATES: ${{ secrets.TARGET_DATES }}
         run: python watcher.py
